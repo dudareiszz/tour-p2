@@ -338,9 +338,33 @@
                 padding: 25px;
             }
         }
+
+        .btn-retornar {
+            position: fixed;
+            top: 35px;
+            left: 24px;
+            width: 50px;
+            height: 50px;
+            background-color: #1c0d05;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            z-index: 2000;
+            transition: 0.3s;
+        }
+
+        .btn-retornar:hover {
+            background-color: #4e2c13;
+        }
     </style>
 </head>
 <body>
+    <a href="javascript:history.back()" class="btn-retornar" aria-label="Voltar à página anterior">
+        <i class="ri-arrow-left-line"></i>
+    </a>
 
     <a href="#" class="voltar" id="btnVoltar"><i class="ri-arrow-up-line"></i></a>
 
@@ -394,8 +418,13 @@
 
         <section class="sobre">
             <h2>Sobre a feira</h2>
-            <p>Escreva aqui um parágrafo contando como surgiu a feira, quem participa e por que ela é importante para a cultura de Pedro II.</p>
-            <p>Segundo parágrafo: fale do clima do evento, das atrações que acontecem junto e do que o visitante pode esperar.</p>
+            <p>A feira é um espaço de encontro entre cultura, tradição e comércio local em Pedro II.
+                Reunindo moradores, artesãos e visitantes, o evento valoriza os produtos da região, 
+                incentiva os pequenos empreendedores e fortalece as tradições que fazem parte da identidade 
+                cultural do município. </p>
+            <p>Durante a visita, o público pode conhecer produtos regionais, apreciar o artesanato local, encontrar opções de compras
+             e aproveitar um ambiente acolhedor, marcado pela diversidade e pela riqueza cultural da cidade. É uma oportunidade de
+             conhecer um pouco mais de Pedro II e valorizar aquilo que a região tem de melhor.</p>
         </section>
 
         <h2 class="titulo-secao">O que você encontra</h2>
@@ -403,7 +432,7 @@
         <div class="grid-produtos">
 
             <div class="card-produto">
-                <img src="" alt="Artesanato em fios">
+                <img src="artesafeira.jpg" alt="Artesanato em fios">
                 <div class="produto-corpo">
                     <span class="produto-tag"><i class="ri-scissors-2-line"></i> Tradição</span>
                     <h3>Artesanato em fios</h3>
@@ -412,16 +441,16 @@
             </div>
 
             <div class="card-produto">
-                <img src="" alt="Tapeçarias">
+                <img src="roupas.png" alt="Roupas">
                 <div class="produto-corpo">
                     <span class="produto-tag"><i class="ri-palette-line"></i> Arte</span>
-                    <h3>Tapeçarias</h3>
-                    <p>Tapeçarias famosas, cheias de cor e identidade local.</p>
+                    <h3>Peças de Roupas</h3>
+                    <p>Roupas, cheias de cor e identidade local.</p>
                 </div>
             </div>
 
             <div class="card-produto">
-                <img src="" alt="Joias de opala">
+                <img src="opalafeira.jpg" alt="Joias de opala">
                 <div class="produto-corpo">
                     <span class="produto-tag"><i class="ri-vip-diamond-line"></i> Opala</span>
                     <h3>Joias de opala</h3>
@@ -431,7 +460,6 @@
 
         </div>
 
-        <!-- BOTÕES -->
         <div class="acoes">
             <a href="eventos.html" class="btn"><i class="ri-arrow-left-line"></i> Voltar aos Eventos</a>
         </div>
