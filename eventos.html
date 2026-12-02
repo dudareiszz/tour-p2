@@ -290,6 +290,39 @@
         }
 
 
+
+        .filtros-eventos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .filtro-btn {
+            border: 1px solid rgba(255,255,255,0.25);
+            background: transparent;
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.ativo {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .card-evento.escondido {
+            display: none;
+        }
+
         @media (max-width: 768px) {
             .menu {
                 flex-direction: column;
@@ -339,9 +372,16 @@
 
     <main class="container-eventos">
 
+        <div class="filtros-eventos" aria-label="Filtrar eventos por categoria">
+            <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos</button>
+            <button type="button" class="filtro-btn" data-filtro="cultural">Culturais</button>
+            <button type="button" class="filtro-btn" data-filtro="artesanato">Artesanato</button>
+            <button type="button" class="filtro-btn" data-filtro="religioso">Religiosos</button>
+        </div>
+
         <div class="grid-eventos">
             
-            <div class="card-evento" style="background-image: url('festival.jpeg');">
+            <div class="card-evento" data-categoria="cultural" style="background-image: url('festival.jpeg');">
                 <div class="info-evento">
                     <span class="categoria"><i class="ri-music-2-line"></i> Cultural</span>
                     <h3 class="nome-evento">Festival de Inverno</h3>
@@ -349,7 +389,7 @@
                 </div>
             </div>
 
-            <div class="card-evento" style="background-image: url('festiti.png');">
+            <div class="card-evento" data-categoria="artesanato" style="background-image: url('festiti.png');">
                 <div class="info-evento">
                     <span class="categoria"><i class="ri-palette-line"></i> Artesanato</span>
                     <h3 class="nome-evento">Feira Artesanal</h3>
@@ -357,7 +397,7 @@
                 </div>
             </div>
 
-            <div class="card-evento" style="background-image: url('igreja.jpg');">
+            <div class="card-evento" data-categoria="religioso" style="background-image: url('igreja.jpg');">
                 <div class="info-evento">
                     <span class="categoria"><i class="ri-heart-line"></i> Religioso</span>
                     <h3 class="nome-evento">Festa da Padroeira</h3>
@@ -390,6 +430,28 @@
 
    
         const cards = document.querySelectorAll('.card-evento');
+
+
+        const botoesFiltro = document.querySelectorAll('.filtro-btn');
+
+        botoesFiltro.forEach(botao => {
+            botao.addEventListener('click', () => {
+                const categoriaSelecionada = botao.dataset.filtro;
+
+                botoesFiltro.forEach(item => item.classList.remove('ativo'));
+                botao.classList.add('ativo');
+
+                cards.forEach(card => {
+                    const categoriaCard = card.dataset.categoria;
+                    const deveMostrar = categoriaSelecionada === 'todos' ||
+                                        categoriaCard === categoriaSelecionada;
+
+                    card.classList.toggle('escondido', !deveMostrar);
+                });
+            });
+        });
+
+
         
 
         const paginasEventos = {
@@ -435,4 +497,5 @@
     
 </body>
 </html>
+
 
