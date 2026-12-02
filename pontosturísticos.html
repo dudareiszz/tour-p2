@@ -6,35 +6,29 @@
     <title>Pontos Turísticos - Tour P2</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
-
     <style>
         :root {
             --primary-color: #E50000;
             --background-dark: #4e2c13;
             --text-light: #ffffff;
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         html {
             scroll-behavior: smooth;
         }
-
         body {
             font-family: 'Poppins', sans-serif;
             background-color: #4e2c13;
             color: #333;
             line-height: 1.6;
         }
-
         a {
             text-decoration: none;
         }
-
         header {
             background-color: var(--background-dark);
             position: sticky;
@@ -42,14 +36,12 @@
             z-index: 1000;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
-
         .menu {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 20px 5vw;
         }
-
         .logo {
             font-weight: 700;
             font-size: 1.2rem;
@@ -59,18 +51,15 @@
             gap: 10px;
             color: var(--text-light);
         }
-
         .logo-img {
             width: 50px;
             height: auto;
         }
-
         .links {
             list-style: none;
             display: flex;
             gap: 30px;
         }
-
         .links a {
             font-weight: 500;
             font-size: 1rem;
@@ -78,12 +67,10 @@
             color: #d6d6d6;
             transition: all 0.3s ease;
         }
-
         .links a:hover, .links li.ativo a {
             color: rgb(255, 255, 255);
             border-bottom: 2px solid var(--primary-color);
         }
-
         .banner-secao {
             position: relative;
             height: 40vh;
@@ -98,12 +85,10 @@
             text-align: center;
             padding: 0 5vw;
         }
-
         .banner-conteudo {
             z-index: 2;
             color: white;
         }
-
         .banner-conteudo h1 {
             font-size: 3rem;
             font-weight: 800;
@@ -111,7 +96,6 @@
             letter-spacing: 1px;
             margin-bottom: 5px;
         }
-
         .banner-conteudo p {
             font-weight: 300;
             font-size: 1.1rem;
@@ -119,13 +103,11 @@
             max-width: 600px;
             margin: 0 auto;
         }
-
         .container-pontos {
             max-width: 1200px;
             margin: 0 auto;
             padding: 60px 5vw;
         }
-
         .titulo-secao {
             font-size: 2rem;
             font-weight: 700;
@@ -134,13 +116,11 @@
             text-align: center;
             margin-bottom: 40px;
         }
-
         .grid-pontos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
-
         /* ===== CARDS (mesmo estilo da página de hospedagens) ===== */
         .card-ponto {
             background-color: #ffffff;
@@ -151,45 +131,38 @@
             display: flex;
             flex-direction: column;
         }
-
         .card-ponto:hover {
             transform: translateY(-8px);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
         }
-
         .card-ponto img {
             width: 100%;
             height: 220px;
             object-fit: cover;
         }
-
         .ponto-corpo {
             padding: 20px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
-
         .ponto-topo-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
         }
-
         .ponto-corpo h3 {
             font-size: 1.25rem;
             font-weight: 700;
             color: var(--background-dark);
         }
-
         .ponto-desc {
             font-size: 0.9rem;
             color: #666;
             margin-bottom: 15px;
             font-weight: 300;
         }
-
         .ponto-local {
             font-size: 0.85rem;
             color: #888;
@@ -198,11 +171,9 @@
             align-items: center;
             gap: 5px;
         }
-
         .ponto-local i {
             color: var(--primary-color);
         }
-
         .ponto-rodape-card {
             margin-top: auto;
             padding-top: 15px;
@@ -212,7 +183,6 @@
             align-items: center;
             gap: 10px;
         }
-
         .ponto-categoria {
             font-size: 0.85rem;
             font-weight: 700;
@@ -221,11 +191,9 @@
             align-items: center;
             gap: 6px;
         }
-
         .ponto-categoria i {
             color: var(--primary-color);
         }
-
         .btn-ver {
             padding: 8px 18px;
             background-color: var(--background-dark);
@@ -236,11 +204,9 @@
             transition: background 0.3s;
             white-space: nowrap;
         }
-
         .btn-ver:hover {
             background-color: var(--primary-color);
         }
-
         /* ===== BOTÃO VOLTAR AO TOPO ===== */
         .voltar {
             position: fixed;
@@ -261,16 +227,13 @@
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
-
         .voltar.mostrar {
             opacity: 1;
             pointer-events: auto;
         }
-
         .voltar:hover {
             background-color: var(--primary-color);
         }
-
         @media (max-width: 768px) {
             .menu {
                 flex-direction: column;
@@ -286,9 +249,7 @@
     </style>
 </head>
 <body>
-
     <a href="#" class="voltar" id="btnVoltar"><i class="ri-arrow-up-line"></i></a>
-
     <header id="topo">
         <nav class="menu">
             <span class="logo">
@@ -303,36 +264,17 @@
             </ul>
         </nav>
     </header>
-
     <section class="banner-secao">
         <div class="banner-conteudo">
             <h1>Pontos Turísticos</h1>
             <p>Explore as belezas naturais, mirantes extraordinários e a cultura local de Pedro II</p>
         </div>
     </section>
-
     <main class="container-pontos">
         <h2 class="titulo-secao">Lugares Imperdíveis</h2>
-
         <div class="grid-pontos">
-
-            <div class="card-ponto">
-                <img src="wow.jpeg" alt="Morro do Gritador">
-                <div class="ponto-corpo">
-                    <div class="ponto-topo-info">
-                        <h3>Morro do Gritador</h3>
-                    </div>
-                    <p class="ponto-desc">Um dos pontos mais altos e famosos de Pedro II. Oferece uma vista panorâmica espetacular de toda a região serrana e cânions deslumbrantes.</p>
-                    <p class="ponto-local"><i class="ri-map-pin-2-fill"></i> Pedro II - PI</p>
-                    <div class="ponto-rodape-card">
-                        <span class="ponto-categoria"><i class="ri-landscape-fill"></i> Mirante / Natureza</span>
-                        <a href="morro.html" class="btn-ver">Ver Detalhes</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-ponto">
-                <img src="ammei.jpeg" alt="Cachoeira do Salto Liso">
+<div class="card-ponto">
+                <img src="saltoliso.png" alt="Cachoeira do Salto Liso">
                 <div class="ponto-corpo">
                     <div class="ponto-topo-info">
                         <h3>Cachoeira do Salto Liso</h3>
@@ -345,9 +287,8 @@
                     </div>
                 </div>
             </div>
-
-            <div class="card-ponto">
-                <img src="chumbo.jpg" alt="Cachoeira do Urubu Rei">
+<div class="card-ponto">
+                <img src="uruburei.png" alt="Cachoeira do Urubu Rei">
                 <div class="ponto-corpo">
                     <div class="ponto-topo-info">
                         <h3>Cachoeira do Urubu Rei</h3>
@@ -360,9 +301,8 @@
                     </div>
                 </div>
             </div>
-
-            <div class="card-ponto">
-                <img src="tomba.jpg" alt="Cachoeira do Tombador">
+<div class="card-ponto">
+                <img src="tombado.png" alt="Cachoeira do Tombador">
                 <div class="ponto-corpo">
                     <div class="ponto-topo-info">
                         <h3>Cachoeira do Tombador</h3>
@@ -375,9 +315,64 @@
                     </div>
                 </div>
             </div>
-
-            <div class="card-ponto">
-                <img src="heitor.jpg" alt="Mercado do Artesão">
+<div class="card-ponto">
+                <img src="burriti.png" alt="Nome da Cachoeira 1">
+                <div class="ponto-corpo">
+                    <div class="ponto-topo-info">
+                        <h3>Cachoeria do Burriti</h3>
+                    </div>
+                    <p class="ponto-desc">Pequena cachoeira cercada por uma bela vegetação e formações rochosas. Um lugar tranquilo, ideal para relaxar e aproveitar a natureza em Pedro II - PI.</p>
+                    <p class="ponto-local"><i class="ri-map-pin-2-fill"></i> Pedro II - PI</p>
+                    <div class="ponto-rodape-card">
+                        <span class="ponto-categoria"><i class="ri-drop-fill"></i> Cachoeira</span>
+                        <a href="detalhes-cachoeira1.html" class="btn-ver">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+<div class="card-ponto">
+                <img src="samabaia.png" alt="Nome da Cachoeira 2">
+                <div class="ponto-corpo">
+                    <div class="ponto-topo-info">
+                        <h3>Cachoeira da Samabaia</h3>
+                    </div>
+                    <p class="ponto-desc">Cachoeira da Samabaia, cercada por uma vegetação exuberante, possui águas cristalinas e uma bela queda d’água, formando uma piscina natural ideal para relaxar e aproveitar a natureza.</p>
+                    <p class="ponto-local"><i class="ri-map-pin-2-fill"></i> Pedro II - PI</p>
+                    <div class="ponto-rodape-card">
+                        <span class="ponto-categoria"><i class="ri-drop-fill"></i> Cachoeira</span>
+                        <a href="detalhes-cachoeira2.html" class="btn-ver">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+<div class="card-ponto">
+                <img src="tuncas.png" alt="Nome da Cachoeira 3">
+                <div class="ponto-corpo">
+                    <div class="ponto-topo-info">
+                        <h3>Cachoeira das Tuncas</h3>
+                    </div>
+                    <p class="ponto-desc">A Cachoeira das Tuncas possui águas tranquilas e uma bela piscina natural cercada por formações rochosas. Um ótimo lugar para relaxar e aproveitar a natureza.</p>
+                    <p class="ponto-local"><i class="ri-map-pin-2-fill"></i> Pedro II - PI</p>
+                    <div class="ponto-rodape-card">
+                        <span class="ponto-categoria"><i class="ri-drop-fill"></i> Cachoeira</span>
+                        <a href="detalhes-cachoeira3.html" class="btn-ver">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+<div class="card-ponto">
+                <img src="morrodogritador.png" alt="Morro do Gritador">
+                <div class="ponto-corpo">
+                    <div class="ponto-topo-info">
+                        <h3>Morro do Gritador</h3>
+                    </div>
+                    <p class="ponto-desc">Um dos pontos mais altos e famosos de Pedro II. Oferece uma vista panorâmica espetacular de toda a região serrana e cânions deslumbrantes.</p>
+                    <p class="ponto-local"><i class="ri-map-pin-2-fill"></i> Pedro II - PI</p>
+                    <div class="ponto-rodape-card">
+                        <span class="ponto-categoria"><i class="ri-landscape-fill"></i> Mirante / Natureza</span>
+                        <a href="morro.html" class="btn-ver">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+<div class="card-ponto">
+                <img src="ArtesãoPedroII.png" alt="Mercado do Artesão">
                 <div class="ponto-corpo">
                     <div class="ponto-topo-info">
                         <h3>Mercado do Artesão</h3>
@@ -389,19 +384,27 @@
                         <a href="mercado.html" class="btn-ver">Ver Detalhes</a>
                     </div>
                 </div>
-            </div>
-
-        </div>
+            </div><div class="card-ponto">
+                <img src="igreja.jpg" alt="Igreja Matriz de Nossa Senhora da Conceição">
+                <div class="ponto-corpo">
+                    <div class="ponto-topo-info">
+                        <h3>Igreja Matriz</h3>
+                    </div>
+                    <p class="ponto-desc">Um espaço de fé e tradição que faz parte da história e da paisagem urbana de Pedro II.</p>
+                    <p class="ponto-local"><i class="ri-map-pin-2-fill"></i> Centro, Pedro II - PI</p>
+                    <div class="ponto-rodape-card">
+                        <span class="ponto-categoria"><i class="ri-building-4-fill"></i> Cultura / História</span>
+                        <a href="igreja.html" class="btn-ver">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>        </div>
     </main>
-
     <script>
         const btn = document.getElementById('btnVoltar');
-
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-
         window.addEventListener('scroll', () => {
             if (window.scrollY > window.innerHeight * 0.4) {
                 btn.classList.add('mostrar');
@@ -410,6 +413,6 @@
             }
         });
     </script>
-
 </body>
 </html>
+
