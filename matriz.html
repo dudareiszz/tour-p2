@@ -3,51 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praça da Matriz - Pedro II</title>
+  <title>Igreja Matriz - Pedro II</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Outfit', sans-serif;
-      background: linear-gradient(180deg, #4e2c13 0%, #4e2c13 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(43, 26, 16, 0.85) 0%,
+        #4e2c13 100%
+      );
       color: #fff;
       overflow-x: hidden;
       scroll-behavior: smooth;
     }
 
     .btn-voltar {
-      position: absolute;
+      position: fixed;
       top: 25px;
       left: 25px;
       background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
       border-radius: 50%;
-      width: 45px;
-      height: 45px;
+      width: 55px;
+      height: 55px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 1.4rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(6px);
+      font-size: 1.8rem;
       text-decoration: none;
-      z-index: 10;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(255,255,255,0.05);
+      cursor: pointer;
+      transition: none !important;
+      pointer-events: auto;
     }
 
-    .btn-voltar:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: translateY(-3px);
+    .btn-voltar:hover,
+    .btn-voltar:active,
+    .btn-voltar:focus {
+      background: rgba(255, 255, 255, 0.15);
+      transform: none;
+      box-shadow: 0 0 15px rgba(255,255,255,0.05);
+      color: #fff;
     }
 
-    
     .hero {
       position: relative;
       height: 100vh;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.85)),
-                  url('mirela.jpg') center/cover no-repeat;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.85)),
+                  url('igreja.jpg') center/cover no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -81,13 +90,8 @@
       border-radius: 30px;
       text-decoration: none;
       font-weight: 500;
-      transition: all 0.3s ease;
       backdrop-filter: blur(6px);
-    }
-
-    .btn-map:hover {
-      background: rgba(255,255,255,0.25);
-      transform: translateY(-2px);
+      transition: none;
     }
 
     section.content {
@@ -146,39 +150,42 @@
     }
 
     @media (max-width: 768px) {
+      .btn-voltar {
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+      }
       .hero { padding: 60px 25px; }
       .hero h1 { font-size: 2.3rem; }
       section.content h2 { font-size: 1.8rem; }
     }
   </style>
 </head>
-
 <body>
 
-  <a href="indexx.html" class="btn-voltar">←</a>
+  <a href="pontosturisticos.html" class="btn-voltar">←</a>
 
   <section class="hero">
-    <h1>Praça da Matriz</h1>
-    <p>O coração de Pedro II — um espaço histórico, acolhedor e muito visitado, localizado ao lado da Igreja Matriz.</p>
-    <a href="https://maps.app.goo.gl/q6tNjHCVxY6CdNzW8" target="_blank" class="btn-map">Ver no mapa</a>
+    <h1>Igreja Matriz</h1>
+    <p>Um espaço de fé, arquitetura histórica e tradição que marca o coração cultural e a paisagem urbana de Pedro II.</p>
+    <a href="https://maps.google.com/?q=Igreja+Matriz+de+Nossa+Senhora+da+Conceição+Pedro+II+PI" target="_blank" class="btn-map">Ver no mapa</a>
   </section>
 
   <section class="content">
     <h2>Sobre o local</h2>
     <p>
-      A <strong>Praça da Matriz</strong> é um dos lugares mais tradicionais de Pedro II.  
-      Cercada de história, calmaria e movimento cultural, ela fica em frente à Igreja Matriz de Nossa Senhora da Conceição — ponto central da cidade e cartão-postal clássico.
+      A <strong>Igreja Matriz de Nossa Senhora da Conceição</strong> é um dos principais marcos históricos e religiosos de Pedro II.
+      Localizada no centro da cidade, destaca-se pela sua beleza arquitetônica e por ser o ponto de encontro da comunidade em celebrações tradicionais e festividades culturais.
     </p>
 
     <ul class="info-list">
-      <li><strong>Localização:</strong> Centro de Pedro II, ao lado da Igreja Matriz.</li>
-      <li><strong>Ambiente:</strong> Praça arborizada, bancos, iluminação e espaço ideal para descanso.</li>
-      <li><strong>Ponto de destaque:</strong> A vista direta da Igreja Matriz, com sua arquitetura marcante.</li>
-      <li><strong>Eventos:</strong> Palco de celebrações, encontros culturais e festividades locais.</li>
-      <li><strong>Ideal para:</strong> Passeios tranquilos, fotos, turismo e encontros com amigos.</li>
+      <li><strong>Localização:</strong> Praça da Matriz, Centro de Pedro II - PI.</li>
+      <li><strong>Acesso:</strong> Fácil acesso a pé ou de veículo pelo centro histórico da cidade.</li>
+      <li><strong>Padroeira:</strong> Nossa Senhora da Conceição.</li>
+      <li><strong>Destaques:</strong> Arquitetura tradicional, ambiente acolhedor e praça arborizada ao redor.</li>
+      <li><strong>Ideal para:</strong> Turismo religioso, história, cultura local e fotografia.</li>
     </ul>
   </section>
-
 
 </body>
 </html>
