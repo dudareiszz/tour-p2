@@ -235,7 +235,6 @@
             background-color: var(--primary-color);
         }
 
-        /* Estilo do Formulário de Reserva */
         .secao-reserva {
             margin-top: 60px;
             background-color: #ffffff;
@@ -309,10 +308,6 @@
             font-size: 0.95rem;
         }
 
-        footer p {
-            opacity: 0.8;
-        }
-
         @media (max-width: 768px) {
             .menu {
                 flex-direction: column;
@@ -330,7 +325,8 @@
         }
     </style>
 </head>
-<body>
+
+    <body>
 
     <header>
         <nav class="menu">
@@ -359,4 +355,187 @@
             
             <div class="card-chale">
                 <img src="park.webp" alt="Serra Park Chalés">
-                <div class="ch
+                <div class="chale-corpo">
+                    <div class="chale-topo-info">
+                        <h3>Serra Park Chalés</h3>
+                        <span class="avaliacao"><i class="ri-star-fill"></i> 4.8</span>
+                    </div>
+                    <p class="chale-desc">Um refúgio encantador na Serra dos Matões, rodeado por paisagens únicas e natureza pura.</p>
+                    <p class="chale-local"><i class="ri-map-pin-2-fill"></i> Serra dos Matões, Pedro II - PI</p>
+                    <div class="chale-rodape-card">
+                        <p class="preco-card"><strong>R$ 500</strong> / noite</p>
+                        <a href="#form-reserva" onclick="escolherChale('Serra Park Chalés')" class="btn-ver">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-chale">
+                <img src="rustica.png" alt="Chalé Serra dos Matões">
+                <div class="chale-corpo">
+                    <div class="chale-topo-info">
+                        <h3>Pousada Rústica</h3>
+                        <span class="avaliacao"><i class="ri-star-fill"></i> 4.8</span>
+                    </div>
+                    <p class="chale-desc">Situado proximo a cidade, é ideal para quem busca acessibilidade e um contato direto com a cultura da cidade</p>
+                    <p class="chale-local"><i class="ri-map-pin-2-fill"></i> Zona Rural, Pedro II - PI</p>
+                    <div class="chale-rodape-card">
+                        <p class="preco-card"><strong>R$ 450</strong> / noite</p>
+                        <a href="#form-reserva" onclick="escolherChale('Pousada Rústica')" class="btn-ver">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-chale">
+                <img src="suica.jpg" alt="Cabana Vila Suíça">
+                <div class="chale-corpo">
+                    <div class="chale-topo-info">
+                        <h3>Cabana Vila Suíça</h3>
+                        <span class="avaliacao"><i class="ri-star-fill"></i> 4.6</span>
+                    </div>
+                    <p class="chale-desc">Inspirada no charme europeu, oferece conforto e uma vista incrível do pôr do sol.</p>
+                    <p class="chale-local"><i class="ri-map-pin-2-fill"></i> Mirante do Gritador, Pedro II</p>
+                    <div class="chale-rodape-card">
+                        <p class="preco-card"><strong>R$ 600</strong> / noite</p>
+                        <a href="#form-reserva" onclick="escolherChale('Cabana Vila Suíça')" class="btn-ver">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-chale">
+                <img src="aruaque.png" alt="Chalé Aruaque">
+                <div class="chale-corpo">
+                    <div class="chale-topo-info">
+                        <h3>Chalé Aruaque</h3>
+                        <span class="avaliacao"><i class="ri-star-fill"></i> 4.7</span>
+                    </div>
+                    <p class="chale-desc">Chalés em meio à natureza, com tranquilidade e clima serrano pedrosegundense.</p>
+                    <p class="chale-local"><i class="ri-map-pin-2-fill"></i> Serra Pedro II</p>
+                    <div class="chale-rodape-card">
+                        <p class="preco-card"><strong>R$ 500</strong> / noite</p>
+                        <a href="#form-reserva" onclick="escolherChale('Chalé Aruaque')" class="btn-ver">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-chale">
+                <img src="brisa.jpg" alt="Hotel Brisa da Ponte">
+                <div class="chale-corpo">
+                    <div class="chale-topo-info">
+                        <h3>Brisa da Ponte</h3>
+                        <span class="avaliacao"><i class="ri-star-fill"></i> 4.8</span>
+                    </div>
+                    <p class="chale-desc">Hotel confortável e muito bem localizado no centro. Ótimo para quem quer ficar na cidade.</p>
+                    <p class="chale-local"><i class="ri-map-pin-2-fill"></i> Vila Pedro II</p>
+                    <div class="chale-rodape-card">
+                        <p class="preco-card"><strong>R$ 150</strong> / noite</p>
+                        <a href="#form-reserva" onclick="escolherChale('Brisa da Ponte')" class="btn-ver">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-chale">
+                <img src="talisma.jpg" alt="Hotel Talisman">
+                <div class="chale-corpo">
+                    <div class="chale-topo-info">
+                        <h3>Hotel Talisman</h3>
+                        <span class="avaliacao"><i class="ri-star-fill"></i> 4.5</span>
+                    </div>
+                    <p class="chale-desc">Localizado em meio a uma avenida, ideal para quem busca fácil acesso ás praças e praticidade.</p>
+                    <p class="chale-local"><i class="ri-map-pin-2-fill"></i> Talisman, Pedro II - PI</p>
+                    <div class="chale-rodape-card">
+                        <p class="preco-card"><strong>R$ 220</strong> / noite</p>
+                        <a href="#form-reserva" onclick="escolherChale('Hotel Talisman')" class="btn-ver">Reservar</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="secao-reserva" id="form-reserva">
+            <h2>Solicitar Reserva</h2>
+            <p>Preencha seus dados para reservar sua hospedagem em Pedro II</p>
+
+            <form id="formulario-hospedagem">
+                <div class="campo-form">
+                    <label for="nome">Seu Nome Completo</label>
+                    <input type="text" id="nome" placeholder="Ex: Maria Silva" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="contato">WhatsApp ou E-mail</label>
+                    <input type="text" id="contato" placeholder="Ex: (86) 99999-9999" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="chale">Hospedagem Escolhida</label>
+                    <select id="chale" required>
+                        <option value="">Selecione uma opção...</option>
+                        <option value="Serra Park Chalés">Serra Park Chalés (R$ 500/noite)</option>
+                        <option value="Pousada Rústica">Pousada Rústica (R$ 450/noite)</option>
+                        <option value="Cabana Vila Suíça">Cabana Vila Suíça (R$ 600/noite)</option>
+                        <option value="Chalé Aruaque">Chalé Aruaque (R$ 500/noite)</option>
+                        <option value="Brisa da Ponte">Brisa da Ponte (R$ 150/noite)</option>
+                        <option value="Hotel Talisman">Hotel Talisman (R$ 220/noite)</option>
+                    </select>
+                </div>
+
+                <div class="campo-form">
+                    <label for="data_reserva">Data da Reserva</label>
+                    <input type="date" id="data_reserva" required>
+                </div>
+
+                <button type="submit" class="btn-reservar" id="btn-enviar">Confirmar Reserva</button>
+                <div id="status-mensagem"></div>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseUrl = 'https://dmwsypbgbjiqrqpphpgk.supabase.co';
+        const supabaseKey = 'sb_publishable_Q4XiNbVW7CXYZV1Y3ts4Ig_seodxVcY';
+        const db = supabase.createClient(supabaseUrl, supabaseKey);
+
+        function escolherChale(nomeChale) {
+            document.getElementById('chale').value = nomeChale;
+        }
+
+        document.getElementById('formulario-hospedagem').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('btn-enviar');
+            const status = document.getElementById('status-mensagem');
+
+            btn.disabled = true;
+            btn.textContent = 'Salvando...';
+            status.textContent = '';
+
+            const novaReserva = {
+                nome: document.getElementById('nome').value,
+                contato: document.getElementById('contato').value,
+                chale: document.getElementById('chale').value,
+                data_reserva: document.getElementById('data_reserva').value
+            };
+
+            const { error } = await db
+                .from('reservas')
+                .insert([novaReserva]);
+
+            btn.disabled = false;
+            btn.textContent = 'Confirmar Reserva';
+
+            if (error) {
+                status.style.color = '#E50000';
+                status.textContent = 'Erro ao salvar reserva: ' + error.message;
+            } else {
+                status.style.color = 'green';
+                status.textContent = 'Reserva registrada com sucesso!';
+                document.getElementById('formulario-hospedagem').reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
