@@ -183,9 +183,7 @@
     </section>
 
     <main class="container-hospedagens">
-        <div class="grid-chales" id="lista-hospedagens">
-            <p class="aviso-carregando">Carregando hospedagens...</p>
-        </div>
+        <div class="grid-chales" id="lista-hospedagens"></div>
 
         <section class="secao-reserva" id="form-reserva">
             <h2>Solicitar Reserva</h2>
@@ -203,7 +201,7 @@
                 <div class="campo-form">
                     <label for="chale">Hospedagem Escolhida</label>
                     <select id="chale" required>
-                        <option value="">Carregando opções...</option>
+                        <option value="">Selecione uma opção...</option>
                     </select>
                 </div>
                 <div class="campo-form">
@@ -223,49 +221,80 @@
             'sb_publishable_Q4XiNbVW7CXYZV1Y3ts4Ig_seodxVcY'
         );
 
+        // Troque os dados abaixo pelos nomes, locais, preços e fotos certos dos seus chalés
+        const HOSPEDAGENS_PADRAO = [
+            {
+                nome: 'Chalé da Serra',
+                descricao: 'Vista tranquila e clima agradável para descansar em Pedro II.',
+                local: 'Pedro II - PI',
+                preco: 250,
+                avaliacao: '4.9',
+                imagem: 'hosp.png'
+            },
+            {
+                nome: 'Recanto do Morro',
+                descricao: 'Aconchego ideal para casal ou família perto da natureza.',
+                local: 'Pedro II - PI',
+                preco: 280,
+                avaliacao: '4.8',
+                imagem: 'hosp.png'
+            }
+        ];
+
         function escolherChale(nomeChale) {
             document.getElementById('chale').value = nomeChale;
         }
 
-        async function carregarHospedagens() {
+        function renderizarHospedagens(lista) {
             const grid = document.getElementById('lista-hospedagens');
             const select = document.getElementById('chale');
-
-            const { data, error } = await db
-                .from('hospedagens')
-                .select('*')
-                .order('id', { ascending: true });
-
-            if (error || !data || data.length === 0) {
-                grid.innerHTML = '<p class="aviso-carregando">Nenhuma hospedagem encontrada no banco.</p>';
-                select.innerHTML = '<option value="">Nenhuma opção disponível</option>';
-                return;
-            }
 
             grid.innerHTML = '';
             select.innerHTML = '<option value="">Selecione uma opção...</option>';
 
-            data.forEach(item => {
-                grid.innerHTML += `
-                    <div class="card-chale">
-                        <img src="${item.imagem}" alt="${item.nome}">
-                        <div class="chale-corpo">
-                            <div class="chale-topo-info">
-                                <h3>${item.nome}</h3>
-                                <span class="avaliacao"><i class="ri-star-fill"></i> ${item.avaliacao}</span>
-                            </div>
-                            <p class="chale-desc">${item.descricao}</p>
-                            <p class="chale-local"><i class="ri-map-pin-2-fill"></i> ${item.local}</p>
-                            <div class="chale-rodape-card">
-                                <p class="preco-card"><strong>R$ ${item.preco}</strong> / noite</p>
-                                <a href="#form-reserva" onclick="escolherChale('${item.nome}')" class="btn-ver">Reservar</a>
-                            </div>
+            lista.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card-chale';
+                card.innerHTML = `
+                    <img src="${item.imagem || 'hosp.png'}" alt="${item.nome}">
+                    <div class="chale-corpo">
+                        <div class="chale-topo-info">
+                            <h3>${item.nome}</h3>
+                            <span class="avaliacao"><i class="ri-star-fill"></i> ${item.avaliacao || '5.0'}</span>
+                        </div>
+                        <p class="chale-desc">${item.descricao || ''}</p>
+                        <p class="chale-local"><i class="ri-map-pin-2-fill"></i> ${item.local || 'Pedro II - PI'}</p>
+                        <div class="chale-rodape-card">
+                            <p class="preco-card"><strong>R$ ${item.preco}</strong> / noite</p>
+                            <a href="#form-reserva" class="btn-ver">Reservar</a>
                         </div>
                     </div>
                 `;
+                card.querySelector('.btn-ver').addEventListener('click', () => escolherChale(item.nome));
+                grid.appendChild(card);
 
-                select.innerHTML += `<option value="${item.nome}">${item.nome} (R$ ${item.preco}/noite)</option>`;
+                const option = document.createElement('option');
+                option.value = item.nome;
+                option.textContent = `${item.nome} (R$ ${item.preco}/noite)`;
+                select.appendChild(option);
             });
+        }
+
+        async function carregarHospedagens() {
+            renderizarHospedagens(HOSPEDAGENS_PADRAO);
+
+            try {
+                const { data, error } = await db
+                    .from('hospedagens')
+                    .select('*')
+                    .order('id', { ascending: true });
+
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    renderizarHospedagens(data);
+                }
+            } catch (e) {
+                // Mantém as hospedagens padrão se o banco não responder
+            }
         }
 
         document.getElementById('formulario-hospedagem').addEventListener('submit', async function(e) {
