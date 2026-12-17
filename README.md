@@ -35,8 +35,3 @@ Aqui estão algumas das hospedagens e locais incríveis que mapeamos no projeto:
 </div>
 
 ---
-
-## Tecnologias Utilizadas
-O projeto foi desenvolvido utilizando as seguintes tecnologias web modernas:
-* 🌐 **HTML:** Para a estruturação das páginas, menus e organização dos textos.
-* 🎨 **CSS:** Para a estilização, escolha de cores, fontes atraentes e design responsivo do site.
